@@ -70,7 +70,7 @@ When we're at a solid 1.0 we should be able to download, put in your AWS informa
 
 * **EVSE Simulator GUI:** We don't have plans for a GUI for the EVSE simulator yet, that will come after we finish the programatic approach. If you want to contribute to this, reach out to us so we can strategize on it's location in the architecture & deployment strategy. It will most definitely live in a CDN instead of active container or server. No reason to serve flat files from a service/service since the 1990s.
 
-* **Charge With Google: ** As soon as we can integrate with Google's custom API for EVSE's and availability, and OCPI allowing all chargers on network or mixed networks to be started through Google Maps.
+* **Charge With Google:** As soon as we can integrate with Google's custom API for EVSE's and availability, and OCPI allowing all chargers on network or mixed networks to be started through Google Maps.
 
 * **Multiple Languages Support:** Spanish first, then by market
 
