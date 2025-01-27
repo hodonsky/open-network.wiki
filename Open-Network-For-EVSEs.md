@@ -84,7 +84,9 @@ When we're at a solid 1.0 we should be able to download, put in your AWS informa
 
 # Closing
 
-## We didn't forget about you, electricians, resellers, installers, owner operators, or building management system operators and Fleet operators. Looking at you Honeywell, we're ready to get together and build an integration that extends past OCPI to have a comprehensive look. Reach out to us, and we'll work together to make this possible for every charger and every brand and every network.
+## We didn't forget about you...
+
+...electricians, resellers, installers, owner operators, or building management system operators and Fleet operators.
 
 ### Electricians, Resellers, Installers...
 
@@ -96,7 +98,7 @@ You want analytics, you need to prove every penny. The basics for your books wil
 
 ### BMS operators
 
-This speaks for itself. This will be pivotal in making not only lives easier, but data accessible to real estate in every form. More details as this becomes a priority.
+This speaks for itself. This will be pivotal in making not only lives easier, but data accessible to real estate in every form. More details as this becomes a priority. Looking at you Honeywell, we're ready to get together and build an integration that extends past OCPI to have a comprehensive look. Reach out to us, and we'll work together to make this possible for every charger and every brand and every network.
 
 ### Fleet operators
 
