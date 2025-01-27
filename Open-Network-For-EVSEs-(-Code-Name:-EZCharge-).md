@@ -3,8 +3,13 @@
 Developing a proper EVSE Networks have shown they to not be as straight forward as meeting specifications. Not only do Specs move forward with the technology but innovation also needs to happen around these specs. Also, hardware wares out, systems are piecemeal put together and vendors disappear quicker than customers. We should not be serving business in a network, we should be serving the drivers first. Allowing an exchange of goods (utility in this case) for money is a long trusted tradition and has nothing to do with organizational structure. The NTEP program alone speaks to this. The OpenADR alliance for power is a great example and also part of the tooling for EVSEs. How can we use the standards to create an open network...?
 
 ## OpenNetwork
-([Node Gateway](https://github.com/hodonsky/node-gateway) & [Node Service](https://github.com/hodonsky/node-service) -> [Example](https://github.com/hodonsky/node-soa-example))
+
+* [Node Gateway](https://github.com/hodonsky/node-gateway)
+* [Node Service](https://github.com/hodonsky/node-service)
+
 ...is an open source Service Oriented Architecture built with TypeScript(NodeJS) and RabbitMQ in Docker containers with suggested automation protocols and approaches though not opinionated.
+
+* [Example](https://github.com/hodonsky/node-soa-example)
 
 Using this architecture, with an orchestrator at the load-balancer ingress with direct access to a database (Neo4J in this case) allows the infinite horizontal scale for OCPP services with cluster style awareness. This means the amount of network traffic is only capped at your scale strategy and predictability of network traffic. The best part is because the load balancer itself isn't the dataset, those can also scale indefinitely horizontally.
 
@@ -12,11 +17,16 @@ With the Open Network, and the orchestrated OCPP ( with Level 1, 2 & 3 Security 
 
 ## OCPP Service(s)
 
+* [OCPP Service](https://github.com/hodonsky/evse-resources/tree/master/ocpp-service)
+* [OCPP Orchestrator](https://github.com/hodonsky/evse-resources/tree/master/nginx)
+
 This can work with preexisting OCPP services, but monoliths will not be supported ( such as SteVe ) simply by the nature of their siloed data set is incompatible with this approach... Of course any monolith can be re-written, but we are here to work through the nature of the architecture not application layers. Those will be later on or in other Wikis.
 
 The OCPP service will be mostly a hook for the websocket connection as well as a self contained data interpreter and transformer on a shared data set. The OCPP service reports to Neo4J for network structure and leverages ElasticSearch for EVSE Published data storage. This will also require a GUI to interace with, but that isn't "required" so we will leave that for the SOA in the applicaiton layer and target the "OCPP service cluster"
 
 ## EVSE Firmware and Simulator
+
+[EVSE Firmware](https://github.com/hodonsky/evse-resources/tree/master/evse/node-app)
 
 There is one last part that we needed to make sure this all works... the EVSE itself. Almost every EVSE out there is either a fork of some of the repo's out there, or totally proprietary. Even if you're implementing one of the public repos the support for what you need leaves you bringing in your own engineers or outsourced resources. If you're looking for an EVSE simulator, you've run into the problem that you either make your own or you use the public repositories out there. There isn't a good one. No good EVSE simulator. Some okay ones, but absolutely nothing comprehensive that works. Even if they did, they would never properly emulate the hardware. We need to get to this point so that before anything even hits hardware it's tested thoroughly as though the hardware existed.
 
