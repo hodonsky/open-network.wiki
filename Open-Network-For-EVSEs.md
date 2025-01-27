@@ -1,4 +1,5 @@
 # Welcome to OpenNetworkForEVSEs
+### Code Name: EZCharge
 
 Developing a proper EVSE Networks have shown they to not be as straight forward as meeting specifications. Not only do Specs move forward with the technology but innovation also needs to happen around these specs. Also, hardware wares out, systems are piecemeal put together and vendors disappear quicker than customers. We should not be serving business in a network, we should be serving the drivers first. Allowing an exchange of goods (utility in this case) for money is a long trusted tradition and has nothing to do with organizational structure. The NTEP program alone speaks to this. The OpenADR alliance for power is a great example and also part of the tooling for EVSEs. How can we use the standards to create an open network...?
 
