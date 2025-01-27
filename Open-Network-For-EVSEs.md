@@ -52,7 +52,10 @@ Everything else you can expect an application layer network we will have in the 
 # Conclusion
 
 ## What does this all mean?
-This means you will also be able to use it on a production EVSE as well. We're writing an Alpine wrapper for the NodeJS (TypeScript) application layer. This will allow you within any hardware that can support Alpine linux ( disk and memory min reqs to come later ) and expose a device tree with actual serial, rs486, or tcp you can access that hardware. There should be little to no mapping outside of that (more on this later).
+
+* [Alpine Wrapper](https://github.com/hodonsky/evse-resources/tree/master/evse/os-alpine)
+
+This means you will also be able to use it on a production EVSE as well. We're writing an Alpine wrapper for the NodeJS (TypeScript) application layer. This will allow you within any hardware that can support Alpine linux ( disk and memory min reqs to come later ) and expose a device tree with actual serial, rs486, or tcp you can access that hardware. There should be little to no mapping outside of that (more on this later). And yes, we will make this a docker container as well to make your development lives easier.
 
 ## Puzzle Pieces
 Now we have: An EVSE simulator firmware(NodeJS), EVSE firmware(NodeJS), OCPP Service(NodeJS), OCPP LoadBalancer & Orchestrator(Nginx+Lua), Service Oriented Architecture (NodeJS) and Application layer ( sending commands to the OCPP service, and visualizing charger network). This should just be everything anyone needs to get up and running. We're going to deploy this in AWS using Terraform, that means IaC prepped.
