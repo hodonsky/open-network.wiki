@@ -61,9 +61,9 @@ When we're at a solid 1.0 we should be able to download, put in your AWS informa
 
 ## Current Architectural State - Diagram
 
+* [Architectural Diagram](https://lucid.app/lucidchart/ecfe51a4-54b5-431e-bc09-37050c486a47/edit?viewport_loc=965%2C-420%2C1090%2C988%2C0_0&invitationId=inv_c58837df-1a58-4299-8d9a-aea62b22ca39)
 
-![Complete Arch Diagram]()
-[Architectural Diagram](https://lucid.app/lucidchart/ecfe51a4-54b5-431e-bc09-37050c486a47/edit?viewport_loc=965%2C-420%2C1090%2C988%2C0_0&invitationId=inv_c58837df-1a58-4299-8d9a-aea62b22ca39)
+![Complete Arch Diagram](https://raw.githubusercontent.com/gist/hodonsky/a673b1d58ba4eb85cba4672a8b936625/raw/f937113c4777300a4bfc306ec45a5706a2d30a48/current_architecture.svg)
 
 
 ## Eventually
