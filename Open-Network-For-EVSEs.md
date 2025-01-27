@@ -1,7 +1,7 @@
 # Welcome to OpenNetworkForEVSEs
 ### Code Name: EZCharge
 
-Developing a proper EVSE Networks have shown they to not be as straight forward as meeting specifications. Not only do Specs move forward with the technology but innovation also needs to happen around these specs. Also, hardware wares out, systems are piecemeal put together and vendors disappear quicker than customers. We should not be serving business in a network, we should be serving the drivers first. Allowing an exchange of goods (utility in this case) for money is a long trusted tradition and has nothing to do with organizational structure. The NTEP program alone speaks to this. The OpenADR alliance for power is a great example and also part of the tooling for EVSEs. How can we use the standards to create an open network...?
+Developing proper EVSE Networks have shown they are not as straight forward as meeting specifications. Not only do Specs move forward with the technology but innovation also needs to happen around these specs. Also, hardware wares out, systems are piecemeal put together and vendors disappear quicker than customers. We should not be serving business in a network, we should be serving the drivers and site hosts first, truly the customers. Allowing an exchange of goods (utility in this case) for money is a long trusted tradition and has nothing to do with organizational structure. The NTEP program alone speaks to this on hardware requirements being met for the public regardless of technology. The OpenADR alliance for power is a great example and also part of the tooling for EVSEs. How can we use these standards along with OCPI to create an open network that also aligns with users so they can use a single network or application for their charge sessions and EV energy management.
 
 ## OpenNetwork
 
@@ -70,11 +70,13 @@ When we're at a solid 1.0 we should be able to download, put in your AWS informa
 
 * **EVSE Simulator GUI:** We don't have plans for a GUI for the EVSE simulator yet, that will come after we finish the programatic approach. If you want to contribute to this, reach out to us so we can strategize on it's location in the architecture & deployment strategy. It will most definitely live in a CDN instead of active container or server. No reason to serve flat files from a service/service since the 1990s.
 
+* **Charge With Google: ** As soon as we can integrate with Google's custom API for EVSE's and availability, and OCPI allowing all chargers on network or mixed networks to be started through Google Maps.
+
 * **Multiple Languages Support:** Spanish first, then by market
 
 * **Multiple Currency Support:** We are starting in USD, but since the network doesn't touch the money it should be pretty simple to extend this functionality once in place for USD
 
-
+* **Multiple Existing Network Support:** Add ChargePoint, Blink, or EVGo networks to the process so users don't have to open multiple apps, including PlugShare, there should end up being no need for such an app. We will either do OCPI directly with them or use forwarded credential pathways for "automation" of network value. This will help with the old "Cable Company Packages" issue. 
 
 
 # Closing
