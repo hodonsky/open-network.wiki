@@ -1,7 +1,7 @@
 # Welcome to OpenNetworkForEVSEs
 ### Code Name: EZCharge
 
-Developing proper EVSE Networks have shown they are not as straight forward as meeting specifications. Not only do Specs move forward with the technology but innovation also needs to happen around these specs. Also, hardware wares out, systems are piecemeal put together and vendors disappear quicker than customers. We should not be serving business in a network, we should be serving the drivers and site hosts first, truly the customers. Allowing an exchange of goods (utility in this case) for money is a long trusted tradition and has nothing to do with organizational structure. The NTEP program alone speaks to this on hardware requirements being met for the public regardless of technology. The OpenADR alliance for power is a great example and also part of the tooling for EVSEs. How can we use these standards along with OCPI to create an open network that also aligns with users so they can use a single network or application for their charge sessions and EV energy management.
+Developing proper EVSE Networks has shown to be not as straight forward as meeting specifications. Not only do Specs move forward with the technology and regulation but innovation also needs to happen around these specs. Then, hardware wares out, systems that have been piecemeal together have updates that no longer sync and vendors disappear quicker than customers. We should not be serving business in a network, we should be serving the drivers and site hosts first, truly the customers. Allowing an exchange of goods (utility in this case) for money is a long trusted tradition and has nothing to do with organizational structure. The NTEP program alone speaks to this on hardware requirements being met for the public regardless of technology. The OpenADR alliance for power is a great example and also part of the tooling for EVSEs. How can we use these standards along with OCPI to create an open network that also aligns with users so they can use a single network or application for their charge sessions and EV energy management.
 
 ## OpenNetwork
 
@@ -84,9 +84,30 @@ When we're at a solid 1.0 we should be able to download, put in your AWS informa
 
 # Closing
 
+## We didn't forget about you, electricians, resellers, installers, owner operators, or building management system operators and Fleet operators. Looking at you Honeywell, we're ready to get together and build an integration that extends past OCPI to have a comprehensive look. Reach out to us, and we'll work together to make this possible for every charger and every brand and every network.
+
+### Electricians, Resellers, Installers...
+
+...we got you. The permissions structure will be setup so that the organizations, sub-orgs, site hosts will be able to give you access with your work or personal email. You will use the same interfaces with limited permissions. Enough to do your job and prove it's been done well. This will not launch soon, and we are looking into third part integrations such as JumpTech also looking at you, for ensuring complete setup on our network in few easy steps. 
+
+### Owner Operators
+
+You want analytics, you need to prove every penny. The basics for your books will come when we release 1.0. Anything we develop after that will assume people don't want to export to a CSV to get basic numbers, but we will also assume you might want to integrate with something like Tableau, we'll try to make this accessible while still keeping with advanced data patterns.
+
+### BMS operators
+
+This speaks for itself. This will be pivotal in making not only lives easier, but data accessible to real estate in every form. More details as this becomes a priority.
+
+### Fleet operators
+
+As you probably took note, we're thinking about you too. The cost of doing business needs to be in resources, not resource management. This is something we will take into account as soon as we get off the ground. If you'd like to be a development partner to help us prioritize such features, now we're looking at you FedEx, let us know.
+
+> Warranties: How are the managed today? This will be something we address so not only can owner operators take advantage of their warranties when necessary but also allow users to understand the quality of expectation to maintain "at the plug". Little things like knowing the charger install date, though not something we expect universal knowledge on, can contribute to a better educated customer in turn setting their expectations appropriately in everything from supported OCPP protocols and what that means in clear features all the way to knowing if their newer vehicle can even charge on it.
+
+
 ## **Lastly... this will be Free!**
 ... that's it, no catch or rules. Just suggestions.
 
-Any exchange of money for goods will exclusively be between the host ( power distributor, usually a property owner ) and the consumer ( usually an EV, but boats and heavy equipment are not excluded ). At first we will be implementing [Helcim](https://www.helcim.com/) to make that transaction possible and clean while leaving us to never touch the money and remittence happening immediately so site hosts can keep their books in balance without waiting from some promise of a network.
+Any exchange of money for goods(power, etc) will exclusively be between the host ( power distributor, usually a property owner ) and the consumer ( usually an EV, but boats and heavy equipment are not excluded ). At first we will be implementing [Helcim](https://www.helcim.com/) to make that transaction possible and clean while leaving us to never touch the money and remittence happening immediately so site hosts can keep their books in balance without waiting from some promise of a network.
 
 This project is open to all in any state. It's highly recommended that you don't fork this though because it will move forward and updated and would benefit from direct contributions instead of forks. However, there may be cases where it's necessary and still totally okay, just properly prepare the upstream and you should still be okay to bring in updates.
