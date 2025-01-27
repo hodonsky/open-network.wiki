@@ -27,7 +27,8 @@ The OCPP service will be mostly a hook for the websocket connection as well as a
 
 ## EVSE Firmware and Simulator
 
-[EVSE Firmware](https://github.com/hodonsky/evse-resources/tree/master/evse/node-app)
+* [EVSE Firmware](https://github.com/hodonsky/evse-resources/tree/master/evse/node-app)
+* [Alpine Build](https://github.com/hodonsky/evse-resources/tree/master/evse/os-alpine)
 
 There is one last part that we needed to make sure this all works... the EVSE itself. Almost every EVSE out there is either a fork of some of the repo's out there, or totally proprietary. Even if you're implementing one of the public repos the support for what you need leaves you bringing in your own engineers or outsourced resources. If you're looking for an EVSE simulator, you've run into the problem that you either make your own or you use the public repositories out there. There isn't a good one. No good EVSE simulator. Some okay ones, but absolutely nothing comprehensive that works. Even if they did, they would never properly emulate the hardware. We need to get to this point so that before anything even hits hardware it's tested thoroughly as though the hardware existed.
 
