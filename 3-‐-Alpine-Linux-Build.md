@@ -58,7 +58,6 @@ We expect you will want to extend this package. We haven't completed the strateg
 There are three stages to any Alpine initialization that will end up deployed. This can be done at any point in the deployment process and is probably best set to be configured at End of Line manufacturing. The cool thing is, this can be customized and deployed with automation in a way that will unique any of your chargers to keep them secure.
 
 ### Stage 1
-
 #### First Run - Configure Alpine OS
 This is setup to take on a configuration that will be abstracted. It will take in any configuration to the OS and System that the EVSE needs to operate.
 
@@ -85,6 +84,7 @@ This is setup to take on a configuration that will be abstracted. It will take i
 | | | |
 | 6    | Reboot | reboot |
 
+### Stage 2
 #### First Reboot - Update OS ( WAN Access assumed ) & Setup firmware & OS tooling
 
 Bring up networking
@@ -161,4 +161,32 @@ echo "PermitUserEnvironment no" >> /etc/ssh/sshd_config</code></pre>
       <pre><code>ssh-keygen -A</code></pre>
     </td>
   </tr>
+  <tr>
+    <td>12</td>
+    <td>Create Setup Complete Marker File</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <pre><code>touch "$MARKER_FILE_2"</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td>13</td>
+    <td>Setup Complete - Reboot</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <pre><code>reboot</code></pre>
+    </td>
+  </tr>
 </table>
+
+### Stage 3
+#### Standard Operation
+
+| Step | Description                      | Command                    |
+|:-----|:---------------------------------|:---------------------------|
+| 14   | Confirm setup complete           | `[ -f "$MARKER_FILE_2 " ]` |
+| 15   | Start NodeJS Application         | `npm start`                |
