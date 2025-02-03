@@ -42,3 +42,123 @@ We expect you will want to extend this package. We haven't completed the strateg
 |                |                                                       |           |
 | **Total Size** |                                                       | **~6 MB** |
 
+
+## Build
+
+---- This should happen before deploy and be a complete tool
+* Update for your configuration needs.
+  * Using WiFi?: Update ./os-alpine/overlay/etc/wpa_supplicant/wpa_supplicant.conf with SSID & PSK
+* Build the image ( See Docs )
+* Deploy to media
+  * Virtualization: Send to a cloud, repository, or local server. This can be re-used on demand for anything from containerization to process duplication
+  * Physical Media: Depends on your media, but it should be bootable hardware for linux compute. I'll get to the CPU requirements when I have time.
+
+## Startup & Process
+
+There are three stages to any Alpine initialization that will end up deployed. This can be done at any point in the deployment process and is probably best set to be configured at End of Line manufacturing. The cool thing is, this can be customized and deployed with automation in a way that will unique any of your chargers to keep them secure.
+
+### Stage 1
+
+#### First Run - Configure Alpine OS
+This is setup to take on a configuration that will be abstracted. It will take in any configuration to the OS and System that the EVSE needs to operate.
+
+| Step | Description                      | Command                                                                    |
+|:-----|:---------------------------------|:---------------------------------------------------------------------------|
+| 1    | Confirm first run                | `[ -f "$MARKER_FILE" ]`                                                    |
+| | | |
+| 2    | Update with cached packages      | ` apk update `                                                             |
+| | | |
+| 3    | Add & configure WPA tools        |                                                                            |
+| 3.1  | * Add Cached Packages            | `apk add wpa_supplicant openrc`                                            |
+| 3.2  | * Update Permissions             | `chmod 600 /wpa_supplicant/wpa_supplicant.conf`                            |
+| 3.3  | * Start WPA Supplicant           | `wpa_supplicant -B -i wlan0 -c /etc/wpa_supplicant/wpa_supplicant.conf`    |
+| 3.4  | * Restart wlan0                  | `ifdown wlan0 && ifup wlan0`                                               |
+| | | |
+| 4    | Setup Alpine                     |                                                                            |
+| 4.1  | * Alpine setup command.          | `setup-alpine -e -f /etc/answerfile`                                       |
+| 4.2  | * Update RC with Networking      | `rc-update add wpa_supplicant default && rc-update add networking default` |                                  | | | |
+| 5    | Setup Permanent Startup.         | 
+| 5.1  | Move Second Run into place       | `cp /etc/firstrun.sh /etc/local.d/secondrun.start`                         |
+| 5.2  | Move boot cmdline.txt (RPI Spec) | `cp /media/mmcblk0/cmdline.txt /boot/`                                     |
+| 5.3  | Move boot config.txt  (RPI Spec)         | `cp /media/mmcblk0/config.txt /boot/`                              |
+| 5.4  | Create Marker File (first run complete)  | `mkdir -p $MARKER_PATH`                                             |
+| | | |
+| 6    | Reboot | reboot |
+
+#### First Reboot - Update OS ( WAN Access assumed ) & Setup firmware & OS tooling
+
+Bring up networking
+Update and add packages
+
+<table>
+  <tr>
+    <th>Step</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td>
+      Fetch the secret password from the API and create the user with that password.
+    </td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+     <pre><code>secret=$(curl --silent --cert client-cert.pem \
+                       --key client-key.pem \
+                       --cacert nginx.cert \
+                       -d "serial_number=1-2024-b1-000001" \
+                       https://ocpp.ezcharge.com/get-evse-secret) || secret="Abcd1234!"
+adduser -D -s /bin/sh evse-user
+echo "evse-user:${secret}" | chpasswd</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td>8</td>
+    <td>Configure sudoers for evse-user</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <pre><code>echo "evse-user ALL=(ALL) NOPASSWD: /bin/journalctl, /usr/bin/tail, /bin/grep, /bin/cat, /usr/bin/less" > /etc/sudoers.d/evse-user
+chmod 440 /etc/sudoers.d/evse-user</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td>9</td>
+    <td>Configure SSH for evse-user and create SSH authorized_keys file if missing</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <pre><code>mkdir -p /home/evse-user/.ssh
+touch /home/evse-user/.ssh/authorized_keys
+chown -R evse-user:evse-user /home/evse-user/.ssh
+chmod 700 /home/evse-user/.ssh
+chmod 600 /home/evse-user/.ssh/authorized_keys</pre></code>
+    </td>
+  </tr>
+  <tr>
+    <td>10</td>
+    <td>Update SSH configuration</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <pre><code>echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config
+echo "PermitRootLogin no" >> /etc/ssh/sshd_config
+echo "AllowUsers evse-user" >> /etc/ssh/sshd_config
+echo "PermitUserEnvironment no" >> /etc/ssh/sshd_config</code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td>11</td>
+    <td>Generate SSH host keys if they don't exist</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>
+      <pre><code>ssh-keygen -A</code></pre>
+    </td>
+  </tr>
+</table>
