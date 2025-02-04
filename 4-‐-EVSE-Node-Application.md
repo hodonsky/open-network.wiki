@@ -167,4 +167,6 @@ const evseThree = new EVSE({
 })
 ```
 
-# API
+# Swagger Docs
+
+[Documentation](https://hodonsky.github.io/evse-resources/)
