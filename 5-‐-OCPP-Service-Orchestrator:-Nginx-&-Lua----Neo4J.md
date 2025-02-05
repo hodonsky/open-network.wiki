@@ -1,0 +1,49 @@
+# Orchestration
+
+The idea of using an independent OCPP data set, an application layer dataset, a business layer data set, and most likely some segregated system databases with IaC deploying it, might be the solution. Or you might just be missing a solid orchestration abstraction with a dependable data root for you network layout.
+
+Obviously this is for current networking and could evolve over time to an even simpler answer. Could we choose a different approach yes of course. We could terminate into a Postgres dataset. However when speed is an issue and indexing complexity needs to be reduced making sure almost all transactions don't exceed 3ms. Now retrieving this data can be referenced directly in whatever other schema you need be it TimeSeries, Relational or Document storage. Also it can be duplicated if needs be for another dataset and having this be used as a source of truth for a tool like Grafana/Kibana, PowerBi, tableau, or something quite custom like Cytoscape.js
+
+Now that's out of the way, here it is:
+
+## Nginx
+
+Putting this as close to the edge was important, but security was also important. So Nginx was a no-brainer also it implements Lua pretty well, and with this we can add logical layers to directing traffic and applying security layers for exchanges.
+
+I'm sure this isn't the most efficient (still pretty snappy) because it could be kept locally on reference and pulled or pushed or something, but I also wanted some flexibility as well. If you want to modify this to pull from any other data set, this is where you'd do that. Feel free to add that, however if you do, we ask that you abstract a configuration for this and make a PR so that others can help contribute to your work. Plus... free feedback, and helping the tool that's helping you. Seems like the right thing to do.
+
+![Logic Diagram](https://raw.githubusercontent.com/gist/hodonsky/a88ce94add90051b4d71e2bd90cf29a4/raw/a1ffddf3b650bce1dfdbda3f8374f2734ad6b942/nginx_lua_broker.svg)
+
+This diagram is a light overview because it's incomplete. This is the prototype only. It needs to be extended to be a comprehensive implementation of the orchestrator. So there's more to come on that and it's complexity.
+
+### Cert Exchange
+
+#### None - OCPP Security 1: Basic
+Username & Passphrase - Sometimes you gotta do what you gotta do. But if you look at this, it doesn't require TLS, because that's Level 2. That means you're transacting in plain text. So don't do this. It's asking for your network to be taken down. 
+
+#### TLS - OCPP Security Level 2: Encrypted
+Wrapping your connection in TLS/SSL has been standard for quite some time now. Give yourself a public cert from a CA ( don't be your own CA, or use private certs, it's a pain  even though this library is made to do that on Level 3 )
+
+#### PKI - OCPP Security Level 3: Key Exchange
+Ahhh, this is where it's supposed to be and this is why there's such complexity at the broker. It would be pretty easy to place the incoming connections and keep knowledge of them much closer and still be able to do this, but this can also give you a network understanding.
+
+#### Requirements for PKI
+* Server Registering itself with database
+* Server distributes key
+* Charger ssl key pre-registered with database: This is so that the charger cert can match.
+
+#### Process
+* OCPP server connects to Neo4J & forwards self signed cert.
+* Charger Cert is registered with Neo4J by SerialNumber ( there will be an admin tool [one at a time] and API [bulk/automation] for this )
+* Charger connects to Nginx
+* Nginx contacts Neo4J for OCPP Server hostname (should be internal because it shouldn't be accessible from public network space) & cert
+* Nginx forwards the connection to the OCPP Server with ssl_verify and the cert path.
+* Charger connects with OCPP Server
+* OCPP Server checks cert in Neo4J
+* OCPP Server creates relationship in Neo4J between EVSE Node & OCPP Service Node
+
+## Network Map Example
+
+
+
+
