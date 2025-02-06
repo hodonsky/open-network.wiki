@@ -49,9 +49,7 @@ Why is this important? This means that the Level 3 security is being not being a
 
 ### Straight out of the NEO4J browser.
 
-The Sites, groups, evses (see the serial numbers), and connectors are pre-populated, assuming there is some "registration process" involved in the chargers.
-
-The OCPP Service automatically registers itself.
+The Sites, groups, evses (see the serial numbers), and connectors are pre-populated, assuming there is some "registration process" involved in the chargers via the application layer.
 
 ![Network Map Example](https://raw.githubusercontent.com/gist/hodonsky/96a20447630be19821244db6cc91b7c8/raw/bc1cc02c41e717dab5d8b1f42f5c41698cb9f8ba/neo4j-network-graph.svg)
 
