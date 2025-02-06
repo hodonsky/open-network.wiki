@@ -50,10 +50,9 @@ The Sites, groups, evses (see the serial numbers), and connectors are pre-popula
 
 The OCPP Service automatically registers itself.
 
-The Charger connects to the orchestrator, the orchestrator asks neo4j for the ocpp service with the least amount of relationships ( or already existing charger connections ). The response from that request populates the connection pipeline for the charger to the service. Once the charger connects and properly authenticates the ocpp service updates Neo4J with the connections relationship.
+The Charger connects to the orchestrator, the orchestrator asks Neo4J for the OCPP service with the least amount of relationships ( or already existing charger connections ). The response from that request populates the connection pipeline for the charger to the service. Once the charger connects and properly authenticates the OCPP service updates Neo4J with the connections relationship.
 
-Why is this important? This means that the Level 3 security is being also automated by the Nginx orchestrator using the Neo4J dataset to organize the certs and distribution based on the existing network map.
-
+Why is this important? This means that the Level 3 security is being not being automated by the Nginx orchestrator, using the Neo4J dataset to organize the certs and distribution based on the existing network map. That can't be the long term plan either. The OCPP service must register with the data set in this case Neo4J because the service alone can determine it's connection start, termination and persistence.
 
 ![Network Map Example](https://raw.githubusercontent.com/gist/hodonsky/96a20447630be19821244db6cc91b7c8/raw/bc1cc02c41e717dab5d8b1f42f5c41698cb9f8ba/neo4j-network-graph.svg)
 
