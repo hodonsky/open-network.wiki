@@ -33,7 +33,8 @@ Ahhh, this is where it's supposed to be and this is why there's such complexity 
 * Charger ssl key pre-registered with database: This is so that the charger cert can match.
 
 #### Process
-* OCPP server connects to Neo4J & forwards self signed cert.
+* OCPP service connects to Neo4J & forwards self signed cert
+* OCPP Service registers in Neo4J
 * Charger Cert is registered with Neo4J by SerialNumber ( there will be an admin tool [one at a time] and API [bulk/automation] for this )
 * Charger connects to Nginx
 * Nginx contacts Neo4J for OCPP Server hostname (should be internal because it shouldn't be accessible from public network space) & cert
@@ -42,6 +43,8 @@ Ahhh, this is where it's supposed to be and this is why there's such complexity 
 * OCPP Server checks cert in Neo4J
 * OCPP Server creates relationship in Neo4J between EVSE Node & OCPP Service Node
 
+Why is this important? This means that the Level 3 security is being not being automated by the Nginx orchestrator, using the Neo4J dataset to organize the certs and distribution based on the existing network map. That can't be the long term plan either. The OCPP service must register with the data set in this case Neo4J because the service alone can determine it's connection start, termination and persistence.
+
 ## Network Map Example
 
 ### Straight out of the NEO4J browser.
@@ -49,10 +52,6 @@ Ahhh, this is where it's supposed to be and this is why there's such complexity 
 The Sites, groups, evses (see the serial numbers), and connectors are pre-populated, assuming there is some "registration process" involved in the chargers.
 
 The OCPP Service automatically registers itself.
-
-The Charger connects to the orchestrator, the orchestrator asks Neo4J for the OCPP service with the least amount of relationships ( or already existing charger connections ). The response from that request populates the connection pipeline for the charger to the service. Once the charger connects and properly authenticates the OCPP service updates Neo4J with the connections relationship.
-
-Why is this important? This means that the Level 3 security is being not being automated by the Nginx orchestrator, using the Neo4J dataset to organize the certs and distribution based on the existing network map. That can't be the long term plan either. The OCPP service must register with the data set in this case Neo4J because the service alone can determine it's connection start, termination and persistence.
 
 ![Network Map Example](https://raw.githubusercontent.com/gist/hodonsky/96a20447630be19821244db6cc91b7c8/raw/bc1cc02c41e717dab5d8b1f42f5c41698cb9f8ba/neo4j-network-graph.svg)
 
