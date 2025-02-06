@@ -44,6 +44,17 @@ Ahhh, this is where it's supposed to be and this is why there's such complexity 
 
 ## Network Map Example
 
+### Straight out of the NEO4J browser.
 
+The Sites, groups, evses (see the serial numbers), and connectors are pre-populated, assuming there is some "registration process" involved in the chargers.
+
+The OCPP Service automatically registers itself.
+
+The Charger connects to the orchestrator, the orchestrator asks neo4j for the ocpp service with the least amount of relationships ( or already existing charger connections ). The response from that request populates the connection pipeline for the charger to the service. Once the charger connects and properly authenticates the ocpp service updates Neo4J with the connections relationship.
+
+Why is this important? This means that the Level 3 security is being also automated by the Nginx orchestrator using the Neo4J dataset to organize the certs and distribution based on the existing network map.
+
+
+![Network Map Example](https://raw.githubusercontent.com/gist/hodonsky/96a20447630be19821244db6cc91b7c8/raw/bc1cc02c41e717dab5d8b1f42f5c41698cb9f8ba/neo4j-network-graph.svg)
 
 
