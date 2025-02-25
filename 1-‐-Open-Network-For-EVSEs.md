@@ -1,9 +1,8 @@
 # Welcome to OpenNetworkForEVSEs
-### Code Name: EZCharge
 
 Developing proper EVSE Networks has shown to be not as straight forward as meeting specifications. Not only do Specs move forward with the technology and regulation but innovation also needs to happen around these specs. Then, hardware wares out, systems that have been piecemeal together have updates that no longer sync and vendors disappear quicker than customers. We should not be serving business in a network, we should be serving the drivers and site hosts first, truly the customers. Allowing an exchange of goods (utility in this case) for money is a long trusted tradition and has nothing to do with organizational structure. The NTEP program alone speaks to this on hardware requirements being met for the public regardless of technology. The OpenADR alliance for power is a great example and also part of the tooling for EVSEs. How can we use these standards along with OCPI to create an open network that also aligns with users so they can use a single network or application for their charge sessions and EV energy management.
 
-## OpenNetwork
+## OpenNetwork SOA
 
 * [Node Gateway](https://github.com/hodonsky/node-gateway)
 * [Node Service](https://github.com/hodonsky/node-service)
