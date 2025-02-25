@@ -18,8 +18,8 @@ With the Open Network, and the orchestrated OCPP ( with Level 1, 2 & 3 Security 
 
 ## OCPP Service(s)
 
-* [OCPP Service](https://github.com/hodonsky/evse-resources/tree/master/ocpp-service)
-* [OCPP Orchestrator](https://github.com/hodonsky/evse-resources/tree/master/nginx)
+* [OCPP Service](https://github.com/hodonsky/ocpp-service)
+* [OCPP Broker](https://github.com/hodonsky/ocpp-broker)
 
 This can work with preexisting OCPP services, but monoliths will not be supported ( such as SteVe ) simply by the nature of their siloed data set is incompatible with this approach... Of course any monolith can be re-written, but we are here to work through the nature of the architecture not application layers. Those will be later on or in other Wikis.
 
@@ -27,8 +27,8 @@ The OCPP service will be mostly a hook for the websocket connection as well as a
 
 ## EVSE Firmware and Simulator
 
-* [EVSE Firmware](https://github.com/hodonsky/evse-resources/tree/master/evse/node-app)
-* [Alpine Build](https://github.com/hodonsky/evse-resources/tree/master/evse/os-alpine)
+* [EVSE Firmware](https://github.com/hodonsky/evse-app)
+* [Alpine Build](https://github.com/hodonsky/evse-os)
 
 There is one last part that we needed to make sure this all works... the EVSE itself. Almost every EVSE out there is either a fork of some of the repo's out there, or totally proprietary. Even if you're implementing one of the public repos the support for what you need leaves you bringing in your own engineers or outsourced resources. If you're looking for an EVSE simulator, you've run into the problem that you either make your own or you use the public repositories out there. There isn't a good one. No good EVSE simulator. Some okay ones, but absolutely nothing comprehensive that works. Even if they did, they would never properly emulate the hardware. We need to get to this point so that before anything even hits hardware it's tested thoroughly as though the hardware existed.
 
@@ -53,7 +53,7 @@ Everything else you can expect an application layer network we will have in the 
 
 ## What does this all mean?
 
-* [Alpine Wrapper](https://github.com/hodonsky/evse-resources/tree/master/evse/os-alpine)
+* [Alpine Wrapper](https://github.com/hodonsky/evse-os)
 
 This means you will also be able to use it on a production EVSE as well. We're writing an Alpine wrapper for the NodeJS (TypeScript) application layer. This will allow you within any hardware that can support Alpine linux ( disk and memory min reqs to come later ) and expose a device tree with actual serial, rs486, or tcp you can access that hardware. There should be little to no mapping outside of that (more on this later). And yes, we will make this a docker container as well to make your development lives easier.
 
