@@ -109,6 +109,6 @@ As you probably took note, we're thinking about you too. The cost of doing busin
 ## **Lastly... this will be Free!**
 ... that's it, no catch or rules. Just suggestions.
 
-Any exchange of money for goods(power, etc) will exclusively be between the host ( power distributor, usually a property owner ) and the consumer ( usually an EV, but boats and heavy equipment are not excluded ). At first we will be implementing [Helcim](https://www.helcim.com/) to make that transaction possible and clean while leaving us to never touch the money and remittence happening immediately so site hosts can keep their books in balance without waiting from some promise of a network.
+Any exchange of money for goods(power, etc) will exclusively be between the host ( power distributor, usually a property owner ) and the consumer ( usually an EV, but boats and heavy equipment are not excluded ). At first we will be implementing [Stripe Connect](https://www.stripe.com/) to make that transaction possible and clean while leaving us to never hold the money and remittence happening daily so site hosts can keep their books in balance without waiting from some promise of a network's finance department.
 
 This project is open to all in any state. It's highly recommended that you don't fork this though because it will move forward and updated and would benefit from direct contributions instead of forks. However, there may be cases where it's necessary and still totally okay, just properly prepare the upstream and you should still be okay to bring in updates.
